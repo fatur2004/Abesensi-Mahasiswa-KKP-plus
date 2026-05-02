@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Absensi KKP Plus - Unismuh</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#0a5ebe;
+  --blue2:#42abf1;
+  --yellow:#fbbf24;
+  --green:#22c55e;
+  --red:#ef4444;
+  --bg:#f4f6fb;
+  --white:#fff;
+  --shadow:0 10px 25px rgba(0,0,0,.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{background:var(--bg);} 
+.container{display:flex;height:100vh;}
+.hidden{display:none;}
+
+/* LOGIN */
+.login-box{
+  margin:auto;background:#fff;padding:30px;border-radius:12px;
+  box-shadow:var(--shadow);width:320px;text-align:center;
+}
+.login-box h2{color:var(--blue);margin-bottom:10px;}
+.login-box select,.login-box input{
+  width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc;
+}
+.login-box button{
+  width:100%;padding:10px;background:var(--blue);color:#fff;border:none;border-radius:8px;cursor:pointer;
+}
+
+/* DASHBOARD */
+.sidebar{width:220px;background:linear-gradient(180deg,var(--blue),var(--blue2));color:#fff;padding:20px;}
+.sidebar h3{color:var(--yellow);} 
+.main{flex:1;padding:20px;overflow:auto;}
+.topbar{background:#fff;padding:15px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:15px;display:flex;justify-content:space-between;}
+
+.btn{padding:12px 20px;border:none;border-radius:10px;cursor:pointer;color:#fff;font-weight:600;}
+.btn-green{background:var(--green);} 
+.btn-red{background:var(--red);} 
+.btn-logout{background:#555;}
+
+.list{background:#fff;padding:15px;border-radius:12px;box-shadow:var(--shadow);} 
+.status-hadir{color:var(--green);font-weight:600;} 
+.status-absen{color:var(--red);font-weight:600;} 
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="container">
+  <div class="login-box">
+    <h2>Login Sistem Absensi</h2>
+
+    <select id="role">
+      <option value="mahasiswa">Mahasiswa</option>
+      <option value="server">Server (Admin)</option>
+    </select>
+
+    <input id="username" placeholder="Username" />
+    <input id="password" type="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+
+    <p style="font-size:12px;margin-top:10px;">Akses via HP: <br><b>http://localhost:3000</b></p>
+  </div>
+</div>
+
+<!-- DASHBOARD MAHASISWA -->
+<div id="dashboardMhs" class="container hidden">
+  <div class="sidebar">
+    <h3>Mahasiswa</h3>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h3>Absensi KKP Plus</h3>
+      <button class="btn btn-logout" onclick="logout()">Logout</button>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <button class="btn btn-green" onclick="absen('HADIR')">Hadir</button>
+      <button class="btn btn-red" onclick="absen('TIDAK')">Tidak Hadir</button>
+    </div>
+
+    <div class="list">
+      <h3>Status Anda</h3>
+      <p id="statusUser"></p>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD SERVER -->
+<div id="dashboardServer" class="container hidden">
+  <div class="sidebar">
+    <h3>Server</h3>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h3>Monitoring Absensi</h3>
+      <button class="btn btn-logout" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="list">
+      <h3>Daftar Kehadiran</h3>
+      <ul id="list"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const users = ["fatur","syawal","vera","zia","dia","rindi","ahmad","fikar","farrel","radin","vebri"];
+const passwordFix = "kkp123";
+let currentUser = null;
+let currentRole = null;
+
+// simpan permanen di browser
+let attendance = JSON.parse(localStorage.getItem("absen")) || {};
+users.forEach(u=>{ if(!attendance[u]) attendance[u]="TIDAK HADIR"; });
+
+function save(){
+  localStorage.setItem("absen",JSON.stringify(attendance));
+}
+
+function login(){
+  let role = document.getElementById("role").value;
+  let u = document.getElementById("username").value.toLowerCase();
+  let p = document.getElementById("password").value;
+
+  if(role==="mahasiswa"){
+    if(users.includes(u) && p===passwordFix){
+      currentUser=u; currentRole=role;
+      attendance[u]="HADIR";
+      save();
+      show("dashboardMhs");
+      renderUser();
+    } else alert("Login mahasiswa gagal");
+  }
+
+  if(role==="server"){
+    if(p===passwordFix){
+      currentRole=role;
+      show("dashboardServer");
+      renderAll();
+    } else alert("Login server gagal");
+  }
+}
+
+function show(id){
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("dashboardMhs").classList.add("hidden");
+  document.getElementById("dashboardServer").classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function logout(){
+  show("loginPage");
+}
+
+function absen(status){
+  attendance[currentUser]=status;
+  save();
+  renderUser();
+}
+
+function renderUser(){
+  let st = attendance[currentUser];
+  let el = document.getElementById("statusUser");
+  el.innerHTML = `<b>${currentUser}</b> - <span class='${st==="HADIR"?"status-hadir":"status-absen"}'>${st}</span>`;
+}
+
+function renderAll(){
+  let list = document.getElementById("list");
+  list.innerHTML="";
+  users.forEach(u=>{
+    let st = attendance[u];
+    let li = document.createElement("li");
+    li.innerHTML = `${u} - <span class='${st==="HADIR"?"status-hadir":"status-absen"}'>${st}</span>`;
+    list.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- ✅ PROTEKSI LOGIN -->
+<script>
+	const isLogin = localStorage.getItem("isLogin");
+	if (!isLogin) {
+		window.location.href = "/index.html";
+	}
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://use.fontawesome.com/a61cd6ec9c.js"></script>
+<title>Absensi Mahasiswa KKP PLUS</title>
+</head>
+
+<body>
+<div class="container-fluid p-0">
+	<div class="side-bar">
+		<header class="d-flex align-items-center">
+			<div class="burger close burger-close mr-3">
+				<span class="line-one burger-close"></span>
+				<span class="line-three burger-close"></span>
+			</div>
+			<img src="../App/img/chandrika.jpg" alt="foto-user" />
+		</header>
+
+		<ul class="mt-5 p-0 text-white">
+			<li class="darkmode"></li>
+			<li><a href="#">Tentang Aplikasi</a></li>
+			<li><a href="#" id="logout">Logout</a></li>
+		</ul>
+	</div>
+
+	<section class="left">
+		<div class="row top-section p-3 m-0 text-white">
+			<div class="col d-flex align-items-center profile">
+				<div class="burger open burger-open mr-3">
+					<span class="line-one burger-open"></span>
+					<span class="line-two burger-open"></span>
+					<span class="line-three burger-open"></span>
+				</div>
+
+				<div class="ket-guru d-flex align-items-center">
+					<img src="../App/img/chandrika.jpg" alt="foto-user" />
+					<div class="ket">
+						<p class="m-0" id="nama-guru"></p>
+						<p class="m-0">KKP PLUS - SMA Muhammadiyah 9</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="col judul text-center">
+				<h1 class="m-0">ABSENSI MAHASISWA</h1>
+				<p class="m-0">KKP PLUS SMA Muhammadiyah 9</p>
+			</div>
+
+			<div class="col text-right">
+				<p class="date m-0"></p>
+			</div>
+		</div>
+
+		<div class="row main-section mx-2 my-4">
+			<div class="col d-flex flex-wrap nama-kelas">
+				<button type="button" class="btn blue-btn tambah-siswa" data-toggle="modal" data-target="#exampleModal">
+					<i class="fa fa-user"></i>
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="right">
+		<div class="siswa-pada-kelas">
+			ABSEN MAHASISWA <span id="nama-kelas-siswa"></span>
+		</div>
+		<div class="isi-siswa"></div>
+	</section>
+</div>
+
+<!-- MODAL INPUT -->
+<div class="modal fade" id="exampleModal" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h6 class="modal-title text-white">Data Mahasiswa</h6>
+				<button type="button" class="close text-white">&times;</button>
+			</div>
+
+			<div class="modal-body">
+				<div class="nama">
+					<label>Nama :</label>
+					<input type="text" id="nama" class="input" />
+				</div>
+				<div class="kelas">
+					<label>Kelompok :</label>
+					<input type="text" id="kelas" class="input" />
+				</div>
+				<div class="absen">
+					<label>Program Studi :</label>
+					<input type="text" id="jurusan" class="input" />
+				</div>
+			</div>
+
+			<div class="modal-footer">
+				<button class="btn btn-secondary">Keluar</button>
+				<button class="btn btn-primary" id="btn-tambah">Tambah</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- SCRIPT -->
+<script src="../App/js/sweetalert2.all.min.js"></script>
+<script src="../App/js/sidebar.js"></script>
+
+<!-- 🔥 WAJIB AGAR TAMPILAN NORMAL -->
+<script src="bundle.js"></script>
+
+<script>
+	// tampilkan nama login
+	const namaGuru = localStorage.getItem("namaGuru");
+	if (namaGuru) {
+		document.getElementById("nama-guru").textContent = namaGuru.toUpperCase();
+	}
+
+	// logout
+	document.getElementById("logout").addEventListener("click", function () {
+		localStorage.removeItem("isLogin");
+		localStorage.removeItem("namaGuru");
+		window.location.href = "/index.html";
+	});
+</script>
+
+</body>
+</html>
