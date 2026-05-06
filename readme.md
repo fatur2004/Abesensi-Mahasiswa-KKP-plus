@@ -1,59 +1,111 @@
-# Program Absensi Siswa
+# 📌 Sistem Absensi KKP Plus
 
-## Apa dan Tujuan
+## 📝 Deskripsi
 
-_Project_ ini sebenarnya merupakan _project_ yang sudah lama ingin saya buat, namun, saat itu saya merasa sangat susah untuk merealisasikannya, karena ketika itu pengetahuan saya dalam dunia _programming_ terbilang masih terlalu minim, alhasil, _project_ ini saya tinggalkan lalu terbengkalai begitu saja.
+*Project* ini merupakan aplikasi absensi sederhana berbasis web yang dibuat untuk membantu proses pencatatan kehadiran mahasiswa KKP Plus secara cepat dan praktis.
 
-Ketika saya merasa ilmu yang saya miliki sudah cukup baik, terutama pada dasar - dasar bahasa Javascript, saya berkeinginan untuk menyelesaikan _project_ ini. Semua saya bangun kembali dari awal, mulai dari membuat tampilan program, merancang alur program, hingga membangunnya.
+Aplikasi ini dirancang agar dapat digunakan langsung melalui browser tanpa perlu instalasi tambahan atau server backend. Data absensi disimpan menggunakan **localStorage**, sehingga tetap tersimpan selama browser tidak dihapus.
 
-Ini merupakan program absen siswa yang dapat memudahkan guru untuk melakukan absensi, karena kemudahannya yang dapat diakses melalui komputer / ponsel mereka. Bisa dibilang, ini adalah absensi siswa kekinian yang sangat bermanfaat, karena sekolah tidak perlu lagi mencetak lembaran absensi siswa setiap minggunya, atau bahkan bulan, cukup hanya memesan guru untuk membawa laptop pribadi / ponsel mereka pada saat pelajaran berlangsung.
+Sistem ini memiliki dua peran utama, yaitu:
 
-## Teknologi yang digunakan
+* **Mahasiswa** → melakukan absensi (hadir / tidak hadir)
+* **Admin (Server)** → memonitor seluruh data kehadiran
 
--   Html
--   Css
--   Bootstrap
--   Javascript
--   Sweetalert2
--   Webpack
+---
 
-## Fitur
+## 🎯 Tujuan
 
--   _Login_ ( belum menggunakan _database_ )
--   Kehadiran siswa ( bolos, izin, sakit )
--   Hapus siswa, mengubah nama siswa
--   Otomatis mengelompokan siswa berdasarkan kelas
--   _Darkmode_
--   Responsif pada semua ukuran _device_
--   Menyimpan data ke _local storage_
+* Mempermudah proses absensi mahasiswa KKP
+* Mengurangi penggunaan kertas (paperless)
+* Memberikan sistem absensi yang bisa diakses dari mana saja
+* Menyediakan monitoring kehadiran secara sederhana
 
-## Catatan
+---
 
-_Project_ ini merupakan versi **2.0**, silahkan cek ke riwayat _commit_ untuk melihat _project_ versi sebelumnya.
+## 🛠️ Teknologi yang Digunakan
 
-Yang baru di versi **2.0** :
+* HTML
+* CSS (Custom Styling)
+* JavaScript (Vanilla JS)
+* LocalStorage (penyimpanan data di browser)
 
--   Fitur login
--   Tampilan lebih simpel
--   _Darkmode_
--   _Sidebar_
--   Tampilan _popup_ yang lebih baik
+---
 
-Akun yang dapat digunakan untuk login :
+## ⚙️ Fitur Utama
 
-1.  **Sandhika Galih**
+* 🔐 Login sebagai Mahasiswa & Admin
+* 📊 Sistem absensi (Hadir / Tidak Hadir)
+* 👤 Data mahasiswa otomatis tersedia
+* 📋 Monitoring seluruh kehadiran (Admin)
+* 💾 Penyimpanan data menggunakan LocalStorage
+* 📱 Tampilan responsif (bisa diakses di HP & laptop)
 
-    -   Username : Sandhika Galih
-    -   Password : wpunpas2020
+---
 
-2.  **Azril ardian**
-    -   Username : Azril ardian
-    -   Password : 12345678
+## 🔑 Akses Login
 
-## Screenshot ( Versi 2 )
+### 👨‍🎓 Mahasiswa
 
-![Screenshot satu](./Screenshot/1.png)
+* Username: (contoh) `fatur`, `syawal`, `vera`, dll
+* Password: `kkp123`
 
-![Screenshot satu](./Screenshot/2.png)
+### 🖥️ Admin / Server
 
-![Screenshot satu](./Screenshot/3.png)
+* Password: `kkp123`
+
+---
+
+## 📂 Struktur Project
+
+```bash
+index.html     # halaman utama (login + dashboard)
+absen.html     # halaman tambahan (jika digunakan)
+bundle.js      # script utama (jika ada)
+```
+
+---
+
+## ⚠️ Catatan Penting
+
+* Data absensi hanya tersimpan di browser (localStorage)
+* Jika cache browser dihapus, data akan hilang
+* Aplikasi ini belum menggunakan database atau backend
+
+---
+
+## 🚀 Deployment
+
+Aplikasi ini dapat di-deploy menggunakan:
+
+* Vercel
+* Netlify
+* GitHub Pages
+
+Pastikan file `index.html` berada di root project saat deploy.
+
+---
+
+## 📌 Kelebihan
+
+* Tidak membutuhkan server/backend
+* Mudah digunakan
+* Ringan dan cepat
+* Cocok untuk skala kecil / demo / tugas
+
+---
+
+## 🔧 Pengembangan Selanjutnya
+
+* Integrasi database (Firebase / MySQL)
+* Sistem login real (authentication)
+* Export data absensi (Excel / PDF)
+* Realtime update data
+
+---
+
+## 👨‍💻 Developer
+
+Dikembangkan oleh:
+**Muh. Faturrachman Iswan**
+
+---
